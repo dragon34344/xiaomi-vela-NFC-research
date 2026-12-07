@@ -1,0 +1,47 @@
+id,file,offset,address,kind,finding,method,status
+e001,vela_ap.bin,0x10,0x0c000010,code,Reset stub: ldr r0 [pc #76]; bx r0,arm-none-eabi-objdump force-thumb,confirmed
+e002,vela_ap.bin,0x60,0x0c000060,literal,Literal 0x0c100015 (jump target 0x0c100014 with Thumb bit),objdump + xxd,confirmed
+e003,vela_ap.bin,0x4eba0,0x0c04eba0,string,"""wdog/wd_cancel.c"" referenced by 32-bit word 0xc04eba0 → image base 0x0c000000",32-bit word scan + string table match,confirmed
+e004,vela_ap.bin,0x1523d8,0x0c1523d8,fs,RomFS volume NSHInitVol (1856 bytes),binwalk signature + manual parse,confirmed
+e005,vela_ap.bin,0x15251d,0x0c15251d,string,"""nfc_stack_bridge &"" inside RomFS init.d",strings,confirmed
+e006,vela_ap.bin,0x97344,0x0c097344,string,"""/dev/nfc_sn100"" NFC character device",strings,confirmed
+e007,vela_ap.bin,0x97354,0x0c097354,string,PN54X TML writer task string (NXP NFC controller),strings,confirmed
+e008,vela_ap.bin,0x9576c,0x0c09576c,string,"""libpn548ad_fw.so"" NFC firmware library reference",strings,confirmed
+e009,vela_ap.bin,0x96d0c,0x0c096d0c,symbol,SeApi_SeConfigure,strings,confirmed
+e010,vela_ap.bin,0x9b204,0x0c09b204,symbol,SeApi_start_cardEmulation,strings,confirmed
+e011,vela_ap.bin,0x9b31c,0x0c09b31c,symbol,SeApi_stop_cardEmulation,strings,confirmed
+e012,vela_ap.bin,0x98924,0x0c098924,symbol,nfc_start_card_emulation,strings,confirmed
+e013,vela_ap.bin,0x98990,0x0c098990,symbol,nfc_stop_card_emulation,strings,confirmed
+e014,vela_ap.bin,0x9bdb0,0x0c09bdb0,symbol,nfc_stack_bridge_task (referenced by ldr at 0x9bc5c and 0x9bcaa),strings + Thumb ldr scan,confirmed
+e015,vela_ap.bin,0x110d4c,0x0c110d4c,string,com.xiaomi.miwear.nfccard,strings,confirmed
+e016,vela_ap.bin,0x11134c,0x0c11134c,symbol,miwear_nfc_bridge_task,strings,confirmed
+e017,vela_ap.bin,0x1113c0,0x0c1113c0,symbol,miwear_nfc_app_initialization,strings,confirmed
+e018,vela_ap.bin,0x112458,0x0c112458,string,CMD_OPEN_SE,strings,confirmed
+e019,vela_ap.bin,0x112490,0x0c112490,string,CMD_CLOSE_SE,strings,confirmed
+e020,vela_ap.bin,0x1124a8,0x0c1124a8,string,CMD_DATA_SE,strings,confirmed
+e021,vela_ap.bin,0x110dd0,0x0c110dd0,enum,Nfc_NfcID_COMMAND ... Nfc_NfcID_CRACK_SECTORS command enum,strings,confirmed
+e022,vela_ap.bin,0x10fffc,0x0c10fffc,path,/data/app/nfc/nfccard.json,strings,confirmed
+e023,vela_ap.bin,0x110174,0x0c110174,path,/data/app/nfc/nfccard_common.db,strings,confirmed
+e024,vela_ap.bin,0x18949c,0x0c18949c,symbol,ajs_ext_modules_init,strings,confirmed
+e025,vela_ap.bin,0x1894b4,0x0c1894b4,string,"""[AIOTJS] [%s:%d] ajs_ext_modules_init() name=%s""",strings,confirmed
+e026,vela_ap.bin,0x1894e8,0x0c1894e8,symbol,ajs_ext_modules_export,strings,confirmed
+e027,vela_ap.bin,0x189484,0x0c189484,path,"""/packages"" next to module loader strings (.js/.mjs)",strings,confirmed
+e028,vela_ap.bin,0x167b40,0x0c167b40,code-string,"eval_binary(ctx, code_feature, code_feature_size) in bootstrap_globals",strings,confirmed
+e029,vela_ap.bin,0x1821da,0x0c1821da,regex,"^(system\.|service\.)(internal\.)?(.+)$ module name normalization",strings,confirmed
+e030,vela_ap.bin,0x1827b4,0x0c1827b4,regex,"^@app-module/(.+)$ import path",strings,confirmed
+e031,vela_ap.bin,0x173052,0x0c173052,string,"""feature \" is not supported""",strings,confirmed
+e032,vela_ap.bin,0x1730d1,0x0c1730d1,string,"""$app_require$: feature key ... not found or feature not declared in manifest""",strings,confirmed
+e033,vela_ap.bin,0x16fcb7-0x16fde2,0x0c16fcb7,table,"Supported feature table: storage/alarm/device/file/cipher/brightness/fetch/request/interconnect/audio/network/battery/sensor/vibrator/prompt/service.health/service.wechat/configuration/record/media (no NFC)",length-prefixed string table parse,confirmed
+e034,vela_ap.bin,0x18b760,0x0c18b760,string,"""features"" inside ferry::PackageManager::installRpk region (system.audio/system.request nearby)",strings,confirmed
+e035,vela_ap.bin,0xbc4d8,0x0c0bc4d8,string,"""fingerprint mismatch for app""",strings,confirmed
+e036,vela_ap.bin,0xbc544,0x0c0bc544,path,/data/quickapp/app/%s/%s,strings,confirmed
+e037,vela_ap.bin,0xbc1d4,0x0c0bc1d4,path,/system/quickapp/rpk_info.json,strings,confirmed
+e038,vela_ap.bin,0xbbbd0,0x0c0bbbd0,symbol,quickapp_proxy_server_start,strings,confirmed
+e039,vela_ap.bin,0x16626c,0x0c16626c,string,InterConnect native JS module name,strings,confirmed
+e040,vela_ap.bin,0x166a38,0x0c166a38,symbol,__exchange_func (persist KV with application/vendor/global scopes),strings,confirmed
+e041,vela_ap.bin,0x167a60,0x0c167a60,scheme,"""internal://"" resolved to /data/quickapp/%s/%s",strings,confirmed
+e042,vela_ap.bin,0x167ae0,0x0c167ae0,scheme,"""package://"" resolved to /data/quickapp//app/%s",strings,confirmed
+e043,vela_ap.bin,0x172000-0x172260,0x0c172000,table,"system.file API strings: move/copy/list/writeText/writeArrayBuffer/readText/readArrayBuffer/access/mkdir/rmdir (no open/read/write/ioctl)",strings,confirmed
+e044,firmware.bin,global,global,absence,"grep -c 'system.nfc' = 0; '@app-module/system.nfc' = 0; system.wallet/payment/card/se/ese = 0",grep --binary-files=text over 44831205 bytes,confirmed
+e045,cn.ticktick.task.release.1.20.rpk,manifest.json,archive,manifest,"features array only (fetch/router/file/storage/network/app/device/audio/request/interconnect), no permissions field",unzip + cat,confirmed
+e046,cn.ticktick.task.release.1.20.rpk,META-INF/CERT,archive,cert,"Nested ZIP with hash.json: algorithm SHA-256 and per-file digests",unzip -p,confirmed

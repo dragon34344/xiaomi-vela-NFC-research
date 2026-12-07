@@ -1,0 +1,10 @@
+# SHA-256 firmware artifacts (2026-12-07)
+# source OTA container
+c7224eea5ac27d49a5a001644cd4a36012a95031cc5f195b3c989fea61bfec16  firmware.bin
+# extracted images (binwalk, extracted3/firmware.bin.extracted)
+3c32677f731b5939713c899ef980957e34964bb1db6dff5756fdf5557b85c7a9  extracted3/firmware.bin.extracted/6E94C/vela_ap.bin
+30119836062d504a057203fe45819ea2b1b4453d39dbbbeb06a87a44392e3704  extracted3/firmware.bin.extracted/456001/vela_factory.bin
+3702d662ed0fe84377c6128ef2f8d154383624852f07a1337ca8cb2ec2973252  extracted3/firmware.bin.extracted/5EEEE1/vela_sensor.bin
+aedb01573a03d6d76e55bd65fafaa8b1753851793ad37b48df71609019996b42  extracted3/firmware.bin.extracted/7EF8C5/vela_bl.bin
+# third-party RPK sample
+eff7a636874e090ec16fbaa064acb2e14fbc30dd53ece8ec4bd011290f589f3b  extracted3/firmware.bin.extracted/243EB8F/cn.ticktick.task.release.1.20.rpk
